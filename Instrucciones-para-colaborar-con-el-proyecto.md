@@ -16,7 +16,7 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
 
     3.1 Adicionalmente ejecutamos estos comandos:
 
-        npm install -g eslint eslint-config-airbnb
+        npm install -g nodemon eslint eslint-config-airbnb
 
         npm install -g eslint-plugin-import eslint-plugin-jsx-a11y eslint-plugin-react
 
@@ -39,7 +39,7 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
           botUsername: 'LeoTestsBot',
           server: {
             url: 'MY_HTTPS_SERVER', // ej: 'https://9c386d7d.ngrok.io'
-            port: 9000 // puede ser cualquier puerto que esté libre, pero es el mismo puerto que vamos a configurar con ngrok
+            port: 9000 // puede ser cualquier puerto que esté libre, va a ser el puerto que utilicemos con nuestro mini-servidor en express
           },
           ...
         }
@@ -58,6 +58,22 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
     Nota: Lo que básicamente estamos haciendo es _diciéndole_ a Telegram que cuando haya un *update* en nuestro 
     grupo, le envíe una petición http a nuestro servidor en *ngrok*, que a la vez la redirecciona a nuestro 
     entorno local, y la podemos escuchar con express, más adelante.
+
+    Debería verse algo como esto:
+
+    ![ngrok](http://i.imgur.com/nXer9FM.png)
+
+7. A partir de aquí, tendremos que obtener el `groupId` para configurarlo en nuestro archivo de configuración (config.js), vamos a nuestro grupo y ejecutamos el siguiente comando:
+
+    ```/groupId```
+
+Y obtendremos una respuesta como la siguiente:
+
+    ![comando](http://i.imgur.com/zqDXCKl.png)
+
+
+
+
 
 
 
