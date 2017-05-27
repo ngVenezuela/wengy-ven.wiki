@@ -2,6 +2,8 @@ Bienvenidos.
 
 Aquí se va a explicar paso a paso como configurar un ambiente de producción para probar al bot y que les simplifique la vida a los futuros colaboradores.
 
+**Guía actualizada para version v2.2.0**
+
 
 1. Lo primero que debemos hacer, es hacer un [fork](https://help.github.com/articles/fork-a-repo/).
 
