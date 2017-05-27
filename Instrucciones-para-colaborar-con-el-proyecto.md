@@ -6,6 +6,7 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
 1. Lo primero que debemos hacer, es hacer un [fork](https://help.github.com/articles/fork-a-repo/).
 
     1.1 Descargamos e instalamos [NodeJS](https://nodejs.org/)
+
     1.2 Descargamos e instalamos [ngrok](https://ngrok.com/download)
 
 2. Luego clonamos el fork que hicimos en nuestro repositorio, tendremos una carpeta para trabajar que se llama `wengy-ven`.
@@ -38,7 +39,7 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
           telegramToken: '392483209:AAHnpq6UcN4mBirX_ze3dGU_mcZkgva-OLA',
           botUsername: 'LeoTestsBot',
           server: {
-            url: 'MY_HTTPS_SERVER', // ej: 'https://9c386d7d.ngrok.io'
+            url: 'MY_HTTPS_SERVER', // esta url la cambiaremos más adelante
             port: 9000 // puede ser cualquier puerto que esté libre, va a ser el puerto que utilicemos con nuestro mini-servidor en express
           },
           ...
@@ -47,7 +48,7 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
     5.2 [Creamos un grupo](https://telegram.org/faq#q-how-do-i-create-a-group) en telegram, para hacer pruebas.
 
     5.3 Luego de crear el bot y el grupo, vamos al perfil del bot y lo agregamos al grupo de pruebas que acabamos 
-    de crear, como se indica en la siguiente imagen:
+    de crear, como se indica en la siguiente imagen (En la opción "Agregar a grupo" o "Add to group"):
 
     ![Agregar bot a un grupo](https://raw.githubusercontent.com/ngVenezuela/wengy-ven/master/images/add-bot-to-group.jpg)
 
@@ -59,17 +60,64 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
     grupo, le envíe una petición http a nuestro servidor en *ngrok*, que a la vez la redirecciona a nuestro 
     entorno local, y la podemos escuchar con express, más adelante.
 
-    Debería verse algo como esto:
+Debería verse algo como esto:
 
-    ![ngrok](http://i.imgur.com/nXer9FM.png)
+![ngrok](http://i.imgur.com/nXer9FM.png)
 
-7. A partir de aquí, tendremos que obtener el `groupId` para configurarlo en nuestro archivo de configuración (config.js), vamos a nuestro grupo y ejecutamos el siguiente comando:
+Editamos nuevamente nuestro archivo de configuración, para editar el `config.server.url` y debería estarnos quedando parecido a esto:
 
-    ```/groupId```
+
+```
+    const config = {
+        telegramToken: '392483209:AAHnpq6UcN4mBirX_ze3dGU_mcZkgva-OLA',
+        botUsername: 'LeoTestsBot',
+        server: {
+           url: 'https://6d007a90.ngrok.io',
+           port: 9000
+        },
+        ...
+    }
+```
+
+7. A partir de aquí, tendremos que obtener el `groupId` para configurarlo en nuestro archivo de configuración `config.js`, vamos a nuestro grupo y ejecutamos el siguiente comando:
+
+```/groupId```
 
 Y obtendremos una respuesta como la siguiente:
 
-    ![comando](http://i.imgur.com/zqDXCKl.png)
+![Comando /groupId](http://i.imgur.com/zqDXCKl.png)
+
+De momento nuestro archivo de configuración, debería estar quedando más o menos así:
+
+```
+    const config = {
+        telegramToken: '392483209:AAHnpq6UcN4mBirX_ze3dGU_mcZkgva-OLA',
+        botUsername: 'LeoTestsBot',
+        server: {
+           url: 'https://6d007a90.ngrok.io',
+           port: 9000
+        },
+        groupId: -165387746
+        ...
+    }
+```
+
+(Opcional)
+
+Si queremos probar la integración de [api.ai](https://api.ai/), tendrás que:
+
+    1. [Crear un agente](https://docs.api.ai/docs/get-started#step-1-create-agent)
+    2. [Obtener token de acceso de cliente](https://docs.api.ai/docs/authentication) y colocarlo en el `config.integrations.apiAI.clientAccessToken`
+    3. Entrenarlo para que responda a tus pruebas
+
+Si queremos probar la integración de Twitter, tendrás que:
+
+    1. Entrar a [Twitter Apps](https://apps.twitter.com/), iniciar sesión y crear una aplicación nueva para las pruebas.
+    2. [Sigue estos pasos](https://dev.twitter.com/webhooks/access-tokens) para crear tus tokens de accesos y poder colocarlo en `config.integrations.twitter`.
+    3. Cambiar el usuario de twitter al que se le desea monitorear los tuits (preferiblemente una cuenta de pruebas) en `config.integrations.twitter.account`
+
+
+
 
 
 
