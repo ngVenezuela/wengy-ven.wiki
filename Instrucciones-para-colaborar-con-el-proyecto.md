@@ -106,23 +106,12 @@ De momento nuestro archivo de configuración, debería estar quedando más o men
 
 Si queremos probar la integración de [api.ai](https://api.ai/), tendrás que:
 
-    1. [Crear un agente](https://docs.api.ai/docs/get-started#step-1-create-agent)
-    2. [Obtener token de acceso de cliente](https://docs.api.ai/docs/authentication) y colocarlo en el `config.integrations.apiAI.clientAccessToken`
-    3. Entrenarlo para que responda a tus pruebas
+1. [Crear un agente](https://docs.api.ai/docs/get-started#step-1-create-agent)
+2. [Obtener token de acceso de cliente](https://docs.api.ai/docs/authentication) y colocarlo en el `config.integrations.apiAI.clientAccessToken`
+3. Entrenarlo para que responda a tus pruebas
 
 Si queremos probar la integración de Twitter, tendrás que:
 
-    1. Entrar a [Twitter Apps](https://apps.twitter.com/), iniciar sesión y crear una aplicación nueva para las pruebas.
-    2. [Sigue estos pasos](https://dev.twitter.com/webhooks/access-tokens) para crear tus tokens de accesos y poder colocarlo en `config.integrations.twitter`.
-    3. Cambiar el usuario de twitter al que se le desea monitorear los tuits (preferiblemente una cuenta de pruebas) en `config.integrations.twitter.account`
-
-
-
-
-
-
-
-
-
-
-
+1. Entrar a [Twitter Apps](https://apps.twitter.com/), iniciar sesión y crear una aplicación nueva para las pruebas.
+2. [Sigue estos pasos](https://dev.twitter.com/webhooks/access-tokens) para crear tus tokens de accesos y poder colocarlo en `config.integrations.twitter`.
+3. Cambiar el usuario de twitter al que se le desea monitorear los tuits (preferiblemente una cuenta de pruebas) en `config.integrations.twitter.account`
