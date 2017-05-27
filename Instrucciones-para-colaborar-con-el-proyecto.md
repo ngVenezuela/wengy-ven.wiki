@@ -2,7 +2,7 @@ Bienvenidos.
 
 Aquí se va a explicar paso a paso como configurar un ambiente de producción para probar al bot y que les simplifique la vida a los futuros colaboradores.
 
-**Guía actualizada para version v2.2.0**
+**Guía actualizada para version v2.3.0**
 
 
 1. Lo primero que debemos hacer, es hacer un [fork](https://help.github.com/articles/fork-a-repo/).
@@ -116,4 +116,4 @@ Si queremos probar la integración de Twitter, tendrás que:
 
 1. Entrar a [Twitter Apps](https://apps.twitter.com/), iniciar sesión y crear una aplicación nueva para las pruebas.
 2. [Sigue estos pasos](https://dev.twitter.com/webhooks/access-tokens) para crear tus tokens de accesos y poder colocarlo en `config.integrations.twitter`.
-3. Cambiar el usuario de twitter al que se le desea monitorear los tuits (preferiblemente una cuenta de pruebas) en `config.integrations.twitter.account`
+3. Cambiar el id de twitter al que se le desea monitorear los tuits (preferiblemente una cuenta de pruebas) en `config.integrations.twitter.id`, éste se puede obtener en: <http://gettwitterid.com/>
