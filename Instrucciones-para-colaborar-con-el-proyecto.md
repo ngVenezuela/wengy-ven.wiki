@@ -34,8 +34,8 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
     5.1 Al crear el bot, este nos dará un token de acceso, éste, lo utilizamos para colocarlo en el key 
     `telegramToken` del objeto 
     config en `config.js`.
-    Asimismo,colocamos tambien el nombre del bot (el que termina en bot) en el key botUsername, y configuramos el 
-    puerto de escucha de nuestro servidor (con **ngrok**) (más adelante se explica esto) de tal manera de 
+    Asimismo,colocamos tambien el nombre del bot (el que termina en bot) en el key `botUsername`, y configuramos el 
+    puerto de escucha de nuestro servidor express de tal manera de 
     que nos quedaría algo así:
 
     ```
@@ -68,7 +68,7 @@ Debería verse algo como esto:
 
 ![ngrok](http://i.imgur.com/nXer9FM.png)
 
-Editamos nuevamente nuestro archivo de configuración, para editar el `config.server.url` y debería estarnos quedando parecido a esto:
+Editamos nuevamente nuestro archivo de configuración, para editar el `config.server.url` (La URL que está con el protocolo HTTPS) y debería estarnos quedando parecido a esto:
 
 
 ```
@@ -83,7 +83,31 @@ Editamos nuevamente nuestro archivo de configuración, para editar el `config.se
     }
 ```
 
-7. A partir de aquí, tendremos que obtener el `groupId` para configurarlo en nuestro archivo de configuración `config.js`, vamos a nuestro grupo y ejecutamos el siguiente comando:
+7. Verificamos que nuestro servidor en redis este activo con el comando  `redis-server` (esto iniciará el servidor con las opciones por defecto: 
+
+```
+   url= 'redis://localhost',
+   port= 6379
+```
+
+Por lo tanto nuestro key `config.redisOptions` con esas opciones o cualquier otra que hubieramos configurado con [redis-server](https://redis.io/topics/config), nos quedaría el archivo de configuración algo así:
+
+```
+    const config = {
+        telegramToken: '392483209:AAHnpq6UcN4mBirX_ze3dGU_mcZkgva-OLA',
+        botUsername: 'LeoTestsBot',
+        server: {
+           url: 'https://6d007a90.ngrok.io',
+           port: 9000
+        },
+        redisOptions: {
+           url: 'redis://localhost',
+           port: 6379
+        }
+    }
+```
+
+8. A partir de aquí, tendremos que obtener el `groupId` para configurarlo en nuestro archivo de configuración `config.js`, vamos a nuestro grupo y ejecutamos el siguiente comando:
 
 ```/groupId```
 
@@ -100,6 +124,10 @@ De momento nuestro archivo de configuración, debería estar quedando más o men
         server: {
            url: 'https://6d007a90.ngrok.io',
            port: 9000
+        },
+        redisOptions: {
+           url: 'redis://localhost',
+           port: 6379
         },
         groupId: -165387746
         ...
