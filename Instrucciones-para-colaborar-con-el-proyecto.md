@@ -8,7 +8,10 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
 1. Lo primero que debemos hacer, es hacer un [fork](https://help.github.com/articles/fork-a-repo/).
 
     1.1 Descargamos e instalamos [NodeJS v7.6.0 en adelante](https://nodejs.org/)
+
     1.2 Descargamos e instalamos [ngrok](https://ngrok.com/download)
+
+    1.3 Descargamos e instalamos [redis](https://redis.io/download)
 
 2. Luego clonamos el fork que hicimos en nuestro repositorio, tendremos una carpeta para trabajar que se llama `wengy-ven`.
 
