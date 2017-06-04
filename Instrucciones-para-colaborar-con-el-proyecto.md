@@ -2,7 +2,7 @@ Bienvenidos.
 
 Aquí se va a explicar paso a paso como configurar un ambiente de producción para probar al bot y que les simplifique la vida a los futuros colaboradores.
 
-**Guía actualizada para version v2.3.0**
+**Guía actualizada para version v3.0.0**
 
 
 1. Lo primero que debemos hacer, es hacer un [fork](https://help.github.com/articles/fork-a-repo/).
@@ -32,16 +32,23 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
 5. Creamos un bot de telegram para hacer pruebas, siguiendo los pasos [acá descritos](https://core.telegram.org/bots#3-how-do-i-create-a-bot)
 
     5.1 Al crear el bot, este nos dará un token de acceso, éste, lo utilizamos para colocarlo en el key 
-    `telegramToken` del objeto 
-    config en `config.js`.
+    `botToken` del objeto 
+    config.community.telegram en `config.js`.
     Asimismo,colocamos tambien el nombre del bot (el que termina en bot) en el key `botUsername`, y configuramos el 
     puerto de escucha de nuestro servidor express de tal manera de 
     que nos quedaría algo así:
 
     ```
         const config = {
-          telegramToken: '392483209:AAHnpq6UcN4mBirX_ze3dGU_mcZkgva-OLA',
-          botUsername: 'LeoTestsBot',
+          community: {
+            telegram: {
+              link: '',
+              botToken: '392483209:AAHnpq6UcN4mBirX_ze3dGU_mcZkgva-OLA',
+              botUsername: 'LeoTestsBot',
+              ...
+            },
+            ...
+          },
           server: {
             url: 'MY_HTTPS_SERVER', // esta url la cambiaremos más adelante
             port: 9000 // puede ser cualquier puerto que esté libre, va a ser el puerto que utilicemos con nuestro mini-servidor en express
@@ -64,75 +71,95 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
     grupo, le envíe una petición http a nuestro servidor en *ngrok*, que a la vez la redirecciona a nuestro 
     entorno local, y la podemos escuchar con express, más adelante.
 
-Debería verse algo como esto:
+    Debería verse algo como esto:
 
-![ngrok](http://i.imgur.com/nXer9FM.png)
+    ![ngrok](http://i.imgur.com/nXer9FM.png)
 
-Editamos nuevamente nuestro archivo de configuración, para editar el `config.server.url` (La URL que está con el protocolo HTTPS) y debería estarnos quedando parecido a esto:
+    Editamos nuevamente nuestro archivo de configuración, para editar el `config.server.url` (La URL que está con el protocolo HTTPS) y debería estarnos quedando parecido a esto:
 
-
-```
+    ```
     const config = {
-        telegramToken: '392483209:AAHnpq6UcN4mBirX_ze3dGU_mcZkgva-OLA',
-        botUsername: 'LeoTestsBot',
-        server: {
-           url: 'https://6d007a90.ngrok.io',
-           port: 9000
+      community: {
+        telegram: {
+          link: '',
+          botToken: '392483209:AAHnpq6UcN4mBirX_ze3dGU_mcZkgva-OLA',
+          botUsername: 'LeoTestsBot',
+          ...
         },
         ...
+      },
+      server: {
+        url: 'https://6d007a90.ngrok.io',
+        port: 9000
+      },
+      ...
     }
-```
+    ```
 
 7. Verificamos que nuestro servidor en redis este activo con el comando  `redis-server` (esto iniciará el servidor con las opciones por defecto: 
 
 ```
-   url= 'redis://localhost',
-   port= 6379
+url= 'redis://localhost',
+port= 6379
 ```
 
 Por lo tanto nuestro key `config.redisOptions` con esas opciones o cualquier otra que hubieramos configurado con [redis-server](https://redis.io/topics/config), nos quedaría el archivo de configuración algo así:
 
 ```
-    const config = {
-        telegramToken: '392483209:AAHnpq6UcN4mBirX_ze3dGU_mcZkgva-OLA',
-        botUsername: 'LeoTestsBot',
-        server: {
-           url: 'https://6d007a90.ngrok.io',
-           port: 9000
-        },
-        redisOptions: {
-           url: 'redis://localhost',
-           port: 6379
-        }
-    }
+const config = {
+  community: {
+    telegram: {
+      link: '',
+      botToken: '392483209:AAHnpq6UcN4mBirX_ze3dGU_mcZkgva-OLA',
+      botUsername: 'LeoTestsBot',
+      ...
+    },
+    ...
+  },
+  server: {
+    url: 'https://6d007a90.ngrok.io',
+    port: 9000
+  },
+  redisOptions: {
+    url: 'redis://localhost',
+    port: 6379
+  }
+  ...
+}
 ```
 
 8. A partir de aquí, tendremos que obtener el `groupId` para configurarlo en nuestro archivo de configuración `config.js`, vamos a nuestro grupo y ejecutamos el siguiente comando:
 
-```/groupId```
+    ```/groupId```
 
-Y obtendremos una respuesta como la siguiente:
+    Y obtendremos una respuesta como la siguiente:
 
-![Comando /groupId](http://i.imgur.com/zqDXCKl.png)
+    ![Comando /groupId](http://i.imgur.com/uhDDNff.png)
 
-De momento nuestro archivo de configuración, debería estar quedando más o menos así:
+    De momento nuestro archivo de configuración, debería estar quedando más o menos así:
 
-```
+    ```
     const config = {
-        telegramToken: '392483209:AAHnpq6UcN4mBirX_ze3dGU_mcZkgva-OLA',
-        botUsername: 'LeoTestsBot',
-        server: {
-           url: 'https://6d007a90.ngrok.io',
-           port: 9000
+      community: {
+        telegram: {
+          link: '',
+          botToken: '392483209:AAHnpq6UcN4mBirX_ze3dGU_mcZkgva-OLA',
+          botUsername: 'LeoTestsBot',
+          groupId: -165387746
         },
-        redisOptions: {
-           url: 'redis://localhost',
-           port: 6379
-        },
-        groupId: -165387746
         ...
+      },
+      server: {
+        url: 'https://6d007a90.ngrok.io',
+        port: 9000
+      },
+      redisOptions: {
+        url: 'redis://localhost',
+        port: 6379
+      }
+      ...
     }
-```
+    ```
 
 (Opcional)
 
@@ -147,3 +174,15 @@ Si queremos probar la integración de Twitter, tendrás que:
 1. Entrar a [Twitter Apps](https://apps.twitter.com/), iniciar sesión y crear una aplicación nueva para las pruebas.
 2. [Sigue estos pasos](https://dev.twitter.com/webhooks/access-tokens) para crear tus tokens de accesos y poder colocarlo en `config.integrations.twitter`.
 3. Cambiar el id de twitter al que se le desea monitorear los tuits (preferiblemente una cuenta de pruebas) en `config.integrations.twitter.id`, éste se puede obtener en: <http://gettwitterid.com/>
+
+Si queremos probar los releases de los repositorios que estamos monitoreando (en config.integrations.githubReleases):
+
+1. Registrarse en [Superfeedr](https://superfeedr.com)
+2. Creamos una subscripción por cada release del repo que deseemos monitorear (usaremos como ejemplo el repo de angular).
+
+    2.1. En el campo `topic url` colocamos el feed del release de angular:   https://github.com/angular/angular/releases.atom
+
+    2.2  En el campo `subscription format` seleccionamos json (este es el formato en el que superfeedr convierte el feed)
+
+    2.3  En el campo `suubscription webhook url` colocamos el campo que está en nuestro config, `config.server.url`
+  y le damos clic al botón "Create" que crea la suscripción. De momento, superfeedr verifica estos feeds cada 15 minutos, para que se tome en cuenta al momento de hacer las pruebas.
