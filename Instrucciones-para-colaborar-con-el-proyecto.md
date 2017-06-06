@@ -51,7 +51,7 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
           },
           server: {
             url: 'MY_HTTPS_SERVER', // esta url la cambiaremos más adelante
-            port: 9000 // puede ser cualquier puerto que esté libre, va a ser el puerto que utilicemos con nuestro mini-servidor en express
+            port: 9000 // puede ser cualquier puerto que esté libre, va a ser el puerto que utilicemos con nuestro mini-servidor en express y configurado con `ngrok`
           },
           ...
         }
@@ -63,9 +63,9 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
 
     ![Agregar bot a un grupo](https://raw.githubusercontent.com/ngVenezuela/wengy-ven/master/images/add-bot-to-group.jpg)
 
-6. Iniciamos `ngrok`, colocándonos en el directorio donde lo descargamos y descomprimimos con el siguiente comando:
+6. Iniciamos `ngrok` en el puerto que definimos en `config.server.port`, colocándonos en el directorio donde lo descargamos y descomprimimos con el siguiente comando:
 
-    `./ngrok http 80`
+    `./ngrok http 9000`
 
     Nota: Lo que básicamente estamos haciendo es _diciéndole_ a Telegram que cuando haya un *update* en nuestro 
     grupo, le envíe una petición http a nuestro servidor en *ngrok*, que a la vez la redirecciona a nuestro 
