@@ -2,7 +2,7 @@ Bienvenidos.
 
 Aquí se va a explicar paso a paso como configurar un ambiente de producción para probar al bot y que les simplifique la vida a los futuros colaboradores.
 
-**Guía actualizada para version v3.0.0**
+**Guía actualizada para version v3.1.0**
 
 
 1. Lo primero que debemos hacer, es hacer un [fork](https://help.github.com/articles/fork-a-repo/).
@@ -18,12 +18,6 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
 3. Ingresamos al directorio de la carpeta `wengy-ven` y ejecutamos el siguiente comando en nuestra consola:
 
     ```npm install```
-
-    3.1 Adicionalmente ejecutamos estos comandos:
-
-        npm install -g nodemon eslint eslint-config-airbnb
-
-        npm install -g eslint-plugin-import eslint-plugin-jsx-a11y eslint-plugin-react
 
 4. Creamos un nuevo archivo en la carpeta `config` llamado `config.js`.
 
@@ -160,6 +154,9 @@ const config = {
       ...
     }
     ```
+
+9. Para correr el bot, ejecutamos: `npm run dev`.
+10. Antes de hacer algún commit, ejecutamos `npm run lint` y verificamos que no exista ningún error.
 
 (Opcional)
 
