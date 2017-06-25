@@ -156,7 +156,8 @@ const config = {
     ```
 
 9. Para correr el bot, ejecutamos: `npm run dev`.
-10. Antes de hacer algún commit, ejecutamos `npm run lint` y verificamos que no exista ningún error.
+10. Hacemos nuestros cambios para nuevas características y/o bugs que se encuentren en [https://github.com/ngVenezuela/wengy-ven/issues](https://github.com/ngVenezuela/wengy-ven/issues)
+11. Antes de hacer algún commit, ejecutamos `npm run lint` y `npm run test` y verificamos que no exista ningún error.
 
 (Opcional)
 
