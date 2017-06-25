@@ -55,7 +55,7 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
     5.3 Luego de crear el bot y el grupo, vamos al perfil del bot y lo agregamos al grupo de pruebas que acabamos 
     de crear, como se indica en la siguiente imagen (En la opción "Agregar a grupo" o "Add to group"):
 
-    ![Agregar bot a un grupo](https://raw.githubusercontent.com/ngVenezuela/wengy-ven/master/images/add-bot-to-group.jpg)
+    ![Agregar bot a un grupo](http://i.imgur.com/lyi2Dxf.png)
 
 6. Iniciamos `ngrok` en el puerto que definimos en `config.server.port`, colocándonos en el directorio donde lo descargamos y descomprimimos con el siguiente comando:
 
