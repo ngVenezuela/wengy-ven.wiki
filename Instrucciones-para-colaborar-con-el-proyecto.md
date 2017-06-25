@@ -128,7 +128,7 @@ const config = {
 
     Y obtendremos una respuesta como la siguiente:
 
-    ![Comando /groupId](http://i.imgur.com/uhDDNff.png)
+    ![Comando /groupId](http://i.imgur.com/O7BnUqY.png)
 
     De momento nuestro archivo de configuración, debería estar quedando más o menos así:
 
