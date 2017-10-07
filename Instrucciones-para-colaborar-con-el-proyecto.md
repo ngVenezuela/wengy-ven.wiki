@@ -2,7 +2,7 @@ Bienvenidos.
 
 Aquí se va a explicar paso a paso como configurar un ambiente de producción para probar al bot y que les simplifique la vida a los futuros colaboradores.
 
-**Guía actualizada para version v3.1.0**
+**Guía actualizada para version v3.2.3**
 
 
 1. Lo primero que debemos hacer, es hacer un [fork](https://help.github.com/articles/fork-a-repo/).
@@ -155,7 +155,7 @@ const config = {
     }
     ```
 
-9. Para correr el bot, ejecutamos: `npm run dev`.
+9. Para correr el bot, ejecutamos: `npm run dev:watch`.
 10. Hacemos nuestros cambios para nuevas características y/o bugs que se encuentren en [https://github.com/ngVenezuela/wengy-ven/issues](https://github.com/ngVenezuela/wengy-ven/issues)
 11. Antes de hacer algún commit, ejecutamos `npm run lint` y `npm run test` y verificamos que no exista ningún error.
 
