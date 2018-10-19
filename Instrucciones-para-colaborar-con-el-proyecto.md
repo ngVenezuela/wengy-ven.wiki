@@ -184,3 +184,8 @@ Si queremos probar los releases de los repositorios que estamos monitoreando (en
 
     2.3  En el campo `suubscription webhook url` colocamos el campo que está en nuestro config, `config.server.url`
   y le damos clic al botón "Create" que crea la suscripción. De momento, superfeedr verifica estos feeds cada 15 minutos, para que se tome en cuenta al momento de hacer las pruebas.
+
+Si queremos probar la integración de Github, tendrás que:
+
+1. Entra con tu cuenta de github a [Generar un token](https://github.com/settings/tokens).
+2. Cambiar el token generado por el que está en nuestro config `config.integrations.github.accesToken`.
