@@ -53,7 +53,7 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
       }
     ```
 
-9. Para correr el bot, ejecutamos: `npm run start:dev`.
+9. Para correr el bot, ejecutamos: `npm run start`.
 10. Hacemos nuestros cambios para nuevas características y/o bugs que se encuentren en [https://github.com/ngVenezuela/wengy-ven/issues](https://github.com/ngVenezuela/wengy-ven/issues)
 
 (Opcional)
