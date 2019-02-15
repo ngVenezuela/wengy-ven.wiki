@@ -61,7 +61,7 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
 Si queremos probar la integración de [https://dialogflow.com](https://dialogflow.com/), tendrás que:
 
 1. [Crear un agente](https://dialogflow.com/docs/getting-started/first-agent)
-2. [Obtener token de acceso de cliente](https://dialogflow.com/docs/reference/agent#authentication) y colocarlo en el archivo `.env` en la llave `DIALOGFLOW_CLIENT_ACCESS_TOKEN`
+2. [Obtener las variables de un archivo json generado siguiendo las siguientes instrucciones](https://dialogflow.com/docs/reference/v2-auth-setup) y colocarlo en el archivo `.env` en las llave `DIALOGFLOW_CLIENT_EMAIL`, `DIALOGFLOW_PRIVATE_KEY` y `DIALOGFLOW_PROJECT_ID`.
 3. Entrenarlo para que responda a tus pruebas
 
 Si queremos probar los releases de los repositorios que estamos monitoreando (en la llave `feeds` en el archivo  config.telegram.js):
