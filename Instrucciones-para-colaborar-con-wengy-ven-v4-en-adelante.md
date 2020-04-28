@@ -7,7 +7,7 @@ Aquí se va a explicar paso a paso como configurar un ambiente de producción pa
 
 1. Lo primero que debemos hacer, es hacer un [fork](https://help.github.com/articles/fork-a-repo/).
 
-    1.1 Descargamos e instalamos [NodeJS v8.15.0](https://nodejs.org/)
+    1.1 Descargamos e instalamos una versión mayor a la 10 en [NodeJS](https://nodejs.org/)
 
 2. Luego clonamos el fork que hicimos en nuestro repositorio, tendremos una carpeta para trabajar que se llama `wengy-ven`.
 
